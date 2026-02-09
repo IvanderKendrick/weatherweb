@@ -26,9 +26,6 @@ export function SearchArea({ onSearch }) {
         <PeriodDropdown value={period} onChange={setPeriod} />
         <WeatherButton onClick={handleSubmit} />
       </form>
-      <p className="text-sm text-gray-500">
-        Masukkan kode wilayah BMKG (contoh: 31.71.03.1001)
-      </p>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { SearchArea } from "../components/SearchArea";
 import { WeatherDisplay } from "../components/WeatherDisplay";
 import { TemperatureChart } from "../components/TemperatureChart";
 import { HumidityChart } from "../components/HumidityChart";
+import axios from "axios";
 
 function Home() {
   const [cuaca, setCuaca] = useState(null);
@@ -12,12 +13,23 @@ function Home() {
   // const [period, setPeriod] = useState("hari-ini");
   const [loading, setLoading] = useState(false);
 
+  // useEffect(() => {
+  //   if (!code) return;
+  //   setLoading(true);
+  //   fetch(`https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=${code}`)
+  //     .then((response) => response.json())
+  //     .then((data) => setCuaca(data))
+  //     .catch((err) => console.error("Gagal mengambil data cuaca:", err))
+  //     .finally(() => setLoading(false));
+  // }, [code, period]);
+
   useEffect(() => {
     if (!code) return;
     setLoading(true);
-    fetch(`https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=${code}`)
-      .then((response) => response.json())
-      .then((data) => setCuaca(data))
+
+    axios
+      .get(`https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=${code}`)
+      .then((res) => setCuaca(res.data))
       .catch((err) => console.error("Gagal mengambil data cuaca:", err))
       .finally(() => setLoading(false));
   }, [code, period]);
